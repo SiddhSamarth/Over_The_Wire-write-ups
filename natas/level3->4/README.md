@@ -44,16 +44,9 @@ The `Disallow` entry reveals the `/s3cr3t/` path. It does not protect that path.
 
 **robots.txt is not a security feature.** It manages crawler behavior; it does not make a directory private. Never rely on hidden paths or crawler instructions to protect credentials. Store sensitive files outside the public web root and enforce authentication and authorization on the server.
 
-## Screenshots to add
+## Screenshots
 
-Upload redacted screenshots into this folder:
-
-- `screenshots/01-html-comment.png` — the hint in the Elements panel.
-- `screenshots/02-robots-txt.png` — the `User-agent` and `Disallow` directives.
-- `screenshots/03-secret-directory.png` — the directory contents, with any sensitive values hidden.
-- `screenshots/04-user-file-redacted.png` — the relevant file with **all passwords masked**.
-
-Add the images to this README after uploading. Do not publish the original credential screenshot.
+Embed screenshots directly in this README beside the step they demonstrate. No separate screenshots folder is needed. Redact every password and token before embedding; do not publish the unredacted user file.
 
 ## Learn more
 
