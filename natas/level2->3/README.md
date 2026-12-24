@@ -1,18 +1,17 @@
 # Natas Level 2 → 3
 
-**Goal:** Find the next level's password by investigating resources exposed by the page.
+**Goal:** Find the next level's password by following a resource the page loads.
 
-## Walkthrough
+## My walkthrough
 
-1. Open [Natas Level 2](http://natas2.natas.labs.overthewire.org/) and sign in with the credentials from Level 1.
-2. The page looks almost empty. Instead of relying only on what is visible, inspect the resources the browser loads.
-3. Open Developer Tools with `F12` or `Ctrl + Shift + I`, then select **Network**.
-4. Reload the page while the Network panel is open. Find the request for `pixel.png`.
+1. I signed in to [Natas Level 2](http://natas2.natas.labs.overthewire.org/). The page looked almost empty. Instead of assuming there was nothing to inspect, I wanted to see what the browser was requesting behind the scenes.
+2. I opened Developer Tools with `F12` (or `Ctrl + Shift + I`), selected **Network**, and reloaded the page.
+3. In the request list, I spotted an image called `pixel.png`.
 
 ![Network panel showing the pixel.png request](https://github.com/user-attachments/assets/21c74b1c-3e6a-4a4b-aeec-d9187e48c22e)
 
-5. Select the image request and inspect its URL. It is served from the `/files/` path. That path is a useful lead.
-6. Open the directory URL in the browser:
+4. I selected the image request and checked its URL. It was being served from `/files/pixel.png`. That made me wonder whether the same directory contained anything else.
+5. I opened the directory itself:
 
    ```text
    http://natas2.natas.labs.overthewire.org/files/
@@ -20,33 +19,33 @@
 
 ![Directory listing showing pixel.png and users.txt](https://github.com/user-attachments/assets/450a99a5-eee1-4f8f-8ff6-2a1ba6264478)
 
-7. The server returns an **Index of /files** page. It lists `pixel.png` and `users.txt`.
-8. Open the text file:
+6. The server returned an **Index of /files** page. Alongside `pixel.png`, I saw a file named `users.txt`.
+7. I opened that file:
 
    ```text
    http://natas2.natas.labs.overthewire.org/files/users.txt
    ```
 
-9. The file uses a `username:password` format. Find the entry for `natas3` and use its password to sign in to [Natas Level 3]
+8. The file used a simple `username:password` format. I found the entry for `natas3` and used its password to sign in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/).
 
-## What happened?
+> The file contains multiple credentials. I have not reproduced any of them here. Do not upload an unredacted screenshot of `users.txt`.
 
-The page loaded a small image from `/files/`. Visiting that directory showed a server-generated file listing, which revealed `users.txt`. The file was publicly readable and contained the next account's credential.
+## What I figured out
 
-## Directory listing vs. directory traversal
+The page itself did not reveal much, but its image request gave me a path to follow. The server was also configured to show a directory listing, which exposed the names of files inside `/files/`. One of those files contained credentials and was readable directly over HTTP.
 
-- **Directory listing:** The server displays the files inside a directory.
-- **Directory traversal:** A path-manipulation flaw (often involving `../`) may allow access to files outside the intended directory.
+## One important distinction
 
-This level demonstrates **directory listing and information disclosure**, not directory traversal.
+This was **directory listing**, not directory traversal:
 
-## Security lesson
+- **Directory listing** shows the contents of a directory.
+- **Directory traversal** involves manipulating a path (often with `../`) to try to access files outside the intended directory.
 
-Disable directory indexing when it is not needed. Keep credentials outside the public web root and restrict access to sensitive files. If credentials are exposed, remove the exposure and rotate them.
+I did not need to use path traversal in this level.
 
-## Screenshots
+## Security takeaway
 
-Screenshots are embedded directly in this README next to the relevant steps. No separate screenshots folder is needed. Never embed the original `users.txt` screenshot unless every password has been fully redacted.
+A public web directory should not contain credential files. Disable directory indexing when it is unnecessary, keep secrets outside the web root, and protect sensitive resources with server-side access controls. If credentials are exposed, rotate them.
 
 ## Learn more
 
@@ -55,4 +54,4 @@ Screenshots are embedded directly in this README next to the relevant steps. No 
 - [OverTheWire Natas](https://overthewire.org/wargames/natas/)
 - [Apache documentation — mod_autoindex](https://httpd.apache.org/docs/2.4/mod/mod_autoindex.html)
 
-*Write-up based on my own lab investigation. Passwords and unredacted credential screenshots are intentionally excluded.*
+*Screenshots are embedded in the walkthrough. Any screenshot showing `users.txt` must have every password redacted before publication.*
