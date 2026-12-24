@@ -27,9 +27,7 @@
    http://natas2.natas.labs.overthewire.org/files/users.txt
    ```
 
-9. The file uses a `username:password` format. Find the entry for `natas3` and use its password to sign in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/).
-
-> **Do not publish credentials.** The file contains multiple account entries. Redact every password before adding a screenshot. The unredacted credential screenshot is intentionally not embedded here.
+9. The file uses a `username:password` format. Find the entry for `natas3` and use its password to sign in to [Natas Level 3]
 
 ## What happened?
 
