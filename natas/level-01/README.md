@@ -5,13 +5,15 @@
 ## Walkthrough
 
 1. Open [Natas Level 1](http://natas1.natas.labs.overthewire.org/) and sign in with the credentials provided by the previous level.
-2. Read the page message. It says that right-clicking has been blocked. This is a browser-side restriction, so it does not necessarily protect the page's HTML.
+2. Read the page message. It says that right-clicking has been blocked. This is a browser-side restriction, so it does not necessarily protect the page's HTML. <img width="1918" height="398" alt="image" src="https://github.com/user-attachments/assets/221a8217-bf80-4515-87ea-d530f579b578" />
+
 3. Open Developer Tools:
    - Press `F12`, or
    - Press `Ctrl + Shift + I` on Linux/Windows.
 4. Select the **Elements** tab. This panel shows the page's live DOM (the structure the browser is currently displaying).
 5. In the Elements tree, find the main content area. Use the small disclosure arrows beside elements such as `body` and the content `div` to expand their child elements.
-6. Look for an HTML comment. Comments are shown in the DOM but are not rendered as normal page text. You can also press `Ctrl + F` while the Elements panel is focused and search for a distinctive word such as `natas2` or `password`.
+6. Look for an HTML comment. Comments are shown in the DOM but are not rendered as normal page text. You can also press `Ctrl + F` while the Elements panel is focused and search for a distinctive word such as `natas2` or `password`. <img width="1600" height="710" alt="image" src="https://github.com/user-attachments/assets/4eb24834-9df3-43bb-8a62-ca98f67202ed" />
+
 7. Read the comment. It contains the password for `natas2`. Copy it for the next login, but do not paste the credential into this public write-up, a screenshot, or a commit.
 8. Open [Natas Level 2](http://natas2.natas.labs.overthewire.org/) and sign in with username `natas2` and the password you found.
 
