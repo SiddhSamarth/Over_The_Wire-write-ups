@@ -6,25 +6,32 @@
 
 1. I signed in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/). Just like the previous level, the page looked almost empty, so I opened Developer Tools and went to **Elements**.
 2. I expanded the `body` element and inspected the main content area. There was an HTML comment saying, in effect, that there were no more information leaks—not even Google would find anything.
-3. That line made me stop and think: *How does Google discover pages in the first place?* Search engines use crawlers, and websites can publish crawler instructions in a file called `robots.txt`. That was the next place I decided to check.
-4. I opened:
+<img width="1600" height="825" alt="image" src="https://github.com/user-attachments/assets/4b2ad75e-6a2c-41fd-bcb9-c4902e29950a" />
+
+5. That line made me stop and think: *How does Google discover pages in the first place?* Search engines use crawlers, and websites can publish crawler instructions in a file called `robots.txt`. That was the next place I decided to check.
+6. I opened:
 
    ```text
    http://natas3.natas.labs.overthewire.org/robots.txt
    ```
+<img width="1920" height="392" alt="image" src="https://github.com/user-attachments/assets/78d7939a-baa6-4b72-a4d3-459fcfaf16c5" />
 
-5. The file contained:
+
+7. The file contained:
 
    ```text
    User-agent: *
    Disallow: /s3cr3t/
    ```
 
-6. The `Disallow` line gave me a path I had not seen on the page: `/s3cr3t/`. I opened it directly:
+8. The `Disallow` line gave me a path I had not seen on the page: `/s3cr3t/`. I opened it directly:
 
    ```text
    http://natas3.natas.labs.overthewire.org/s3cr3t/
    ```
+<img width="1600" height="326" alt="image" src="https://github.com/user-attachments/assets/fc19aa81-209d-42c8-bd90-9834c75cf2c7" />
+
+   
 
 7. The directory listing showed a `users.txt` file. I opened it, found the entry for `natas4`, and used that credential to continue to [Natas Level 4](http://natas4.natas.labs.overthewire.org/).
 
