@@ -1,45 +1,40 @@
 # OverTheWire Write-ups
 
-My notes and solutions for **[OverTheWire Bandit](https://overthewire.org/wargames/bandit/)** and **[Natas](https://overthewire.org/wargames/natas/)**. I use these labs to practise Linux, command-line skills, and web security—and to explain what I learn along the way.
+My notes and solutions for **[Bandit](https://overthewire.org/wargames/bandit/)** and **[Natas](https://overthewire.org/wargames/natas/)**. These labs help me practise Linux, command-line skills, and web security.
 
 ## Wargames
 
-- **[Bandit](https://overthewire.org/wargames/bandit/)** — Linux commands, SSH, file permissions, text processing, and working with files.
-- **[Natas](https://overthewire.org/wargames/natas/)** — HTML, JavaScript, HTTP, browser tools, and common web security issues.
+- **[Bandit](https://overthewire.org/wargames/bandit/)** — Linux commands, SSH, permissions, and file handling.
+- **[Natas](https://overthewire.org/wargames/natas/)** — HTML, JavaScript, HTTP, browser tools, and web security.
 
-## Write-ups
+## Natas write-ups
 
-| Challenge | Topic | Notes |
+| Level | Topic | Learning notes |
 |---|---|---|
-| Bandit | Linux and command-line practice | In progress |
-| [Natas 1 → 2](natas/level-01/README.md) | Right-click restrictions, HTML comments, and DOM inspection | [Notion](https://app.notion.com/p/440b89fa2de3812a8f82d8ad1c0976c4) |
-| [Natas 2 → 3](natas/level-02/README.md) | Public directory listing and information disclosure | [Notion](https://app.notion.com/p/440b89fa2de381e98883ee2893835ac8) |
+| [Level 1 → 2](natas/level1-%3E2/README.md) | HTML comments and browser-side restrictions | [Notion](https://app.notion.com/p/440b89fa2de3812a8f82d8ad1c0976c4) |
+| [Level 2 → 3](natas/level2-%3E3/README.md) | Directory listing and information disclosure | [Notion](https://app.notion.com/p/440b89fa2de381e98883ee2893835ac8) |
 
 ## GitHub or Notion?
 
-- **GitHub:** Short, practical walkthroughs with steps, observations, and results.
-- **Notion:** Extra theory and explanations to help understand the concepts.
+- **GitHub:** Short, practical walkthroughs and evidence.
+- **Notion:** Deeper explanations, concepts, and learning notes.
 
-## Repository layout
+## Folder layout
 
 ```text
 .
 ├── README.md
 ├── bandit/
-├── natas/
-│   ├── level-01/
-│   └── level-02/
-└── assets/
-    ├── bandit/
-    └── natas/
+└── natas/
+    ├── level1->2/
+    │   ├── README.md
+    │   └── screenshots/
+    └── level2->3/
+        ├── README.md
+        └── screenshots/
 ```
 
-## A note on security
+## Security note
 
-These write-ups are for the OverTheWire labs and other environments where testing is explicitly authorised. Passwords, tokens, cookies, and other sensitive information are never included in public notes or screenshots.
+These write-ups are for authorised labs. Never publish passwords, tokens, cookies, or unredacted screenshots.
 
-## References
-
-- [OverTheWire Wargames](https://overthewire.org/wargames/)
-- [Bandit](https://overthewire.org/wargames/bandit/)
-- [Natas](https://overthewire.org/wargames/natas/)
