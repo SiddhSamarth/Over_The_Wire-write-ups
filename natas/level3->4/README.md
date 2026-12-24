@@ -1,52 +1,48 @@
 # Natas Level 3 → 4
 
-**Goal:** Find the next level's password by following a clue in the page and checking the site's crawler instructions.
+**Goal:** Find the next level's password by following a clue in the page.
 
-## Walkthrough
+## My walkthrough
 
-1. Sign in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/) with the credentials from Level 2.
-2. The page looks almost empty. Open Developer Tools with `F12` or `Ctrl + Shift + I`, then select **Elements**.
-3. Expand the `body` element and inspect the main content area. You should find an HTML comment. It hints that search engines will not find the information this time.
-4. Think about how search-engine crawlers receive instructions from a website. A common place to check is `robots.txt`.
-5. Open the site's robots file:
+1. I signed in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/). Just like the previous level, the page looked almost empty, so I opened Developer Tools and went to **Elements**.
+2. I expanded the `body` element and inspected the main content area. There was an HTML comment saying, in effect, that there were no more information leaks—not even Google would find anything.
+3. That line made me stop and think: *How does Google discover pages in the first place?* Search engines use crawlers, and websites can publish crawler instructions in a file called `robots.txt`. That was the next place I decided to check.
+4. I opened:
 
    ```text
    http://natas3.natas.labs.overthewire.org/robots.txt
    ```
 
-6. Read the directives. The file contains:
+5. The file contained:
 
    ```text
    User-agent: *
    Disallow: /s3cr3t/
    ```
 
-   `User-agent: *` applies the rule to all crawlers. `Disallow` asks them not to crawl the listed path.
-
-7. Open the path revealed by the rule:
+6. The `Disallow` line gave me a path I had not seen on the page: `/s3cr3t/`. I opened it directly:
 
    ```text
    http://natas3.natas.labs.overthewire.org/s3cr3t/
    ```
 
-8. Inspect the resources available there. The exposed user file contains entries in a `username:password` format. Find the entry for `natas4`.
-9. Use that password to sign in to [Natas Level 4](http://natas4.natas.labs.overthewire.org/).
+7. The directory listing showed a `users.txt` file. I opened it, found the entry for `natas4`, and used that credential to continue to [Natas Level 4](http://natas4.natas.labs.overthewire.org/).
 
-> **Keep credentials private.** Do not include the password in this write-up or upload an unredacted screenshot of the user file.
+> I have intentionally left the password out. Do not publish the user file or screenshots that show its contents without redacting every credential.
 
-## Why it works
+## What clicked for me
 
-The HTML comment nudges us toward search engines. That leads to `robots.txt`, a public file that gives cooperative crawlers instructions about which paths they should avoid.
+The HTML comment did not give me the path directly. It pushed me to think about how search engines discover content. That connection led me to `robots.txt`, and the file revealed a directory that was not linked from the page.
 
-The `Disallow` entry reveals the `/s3cr3t/` path. It does not protect that path. Anyone can still request it directly unless the server applies real access controls.
+The important detail is that **robots.txt is not access control**. It gives cooperative crawlers instructions about what they should avoid crawling. It does not block a person from requesting the listed path directly.
 
-## Key lesson
+## Security takeaway
 
-**robots.txt is not a security feature.** It manages crawler behavior; it does not make a directory private. Never rely on hidden paths or crawler instructions to protect credentials. Store sensitive files outside the public web root and enforce authentication and authorization on the server.
+Do not use `robots.txt` to hide confidential paths. Keep sensitive files outside the public web root and protect them with server-side authentication and authorization. A path being obscure—or disallowed for crawlers—does not make it private.
 
 ## Screenshots
 
-Embed screenshots directly in this README beside the step they demonstrate. No separate screenshots folder is needed. Redact every password and token before embedding; do not publish the unredacted user file.
+I embed screenshots directly beside the step they support. Before publishing, I check that no password or other sensitive value is visible.
 
 ## Learn more
 
@@ -55,5 +51,3 @@ Embed screenshots directly in this README beside the step they demonstrate. No s
 - [OverTheWire Natas](https://overthewire.org/wargames/natas/)
 - [Google — robots.txt introduction](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
 - [RFC 9309 — Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309)
-
-*Write-up based on my own lab investigation. Credentials are intentionally excluded.*
