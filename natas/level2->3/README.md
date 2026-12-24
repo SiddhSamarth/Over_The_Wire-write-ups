@@ -7,12 +7,14 @@
 1. Open [Natas Level 2](http://natas2.natas.labs.overthewire.org/) and sign in with the credentials from Level 1.
 2. The page looks almost empty. Instead of relying only on what is visible, inspect the resources the browser loads.
 3. Open Developer Tools with `F12` or `Ctrl + Shift + I`, then select **Network**.
-4. Reload the page while the Network panel is open. Find the request for `pixel.png`.
+4. Reload the page while the Network panel is open. Find the request for `pixel.png`. <img width="1600" height="825" alt="image" src="https://github.com/user-attachments/assets/21c74b1c-3e6a-4a4b-aeec-d9187e48c22e" />
+
 5. Select the image request and inspect its URL. It is served from the `/files/` path. That path is a useful lead.
 6. Open the directory URL in the browser:
 
    ```text
    http://natas2.natas.labs.overthewire.org/files/
+<img width="1600" height="326" alt="image" src="https://github.com/user-attachments/assets/450a99a5-eee1-4f8f-8ff6-2a1ba6264478" />
    ```
 
 7. The server returns an **Index of /files** page. It lists `pixel.png` and `users.txt`.
@@ -21,6 +23,7 @@
    ```text
    http://natas2.natas.labs.overthewire.org/files/users.txt
    ```
+![Uploading image.png…]()
 
 9. The file uses a `username:password` format. Find the entry for `natas3` and use its password to sign in to [Natas Level 3](http://natas3.natas.labs.overthewire.org/).
 
