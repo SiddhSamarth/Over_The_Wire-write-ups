@@ -22,6 +22,10 @@ The page uses an `oncontextmenu` JavaScript handler to block the normal right-cl
 
 **Hidden from the page's design does not mean secret.** Never put passwords, API keys, tokens, or other secrets in client-side HTML or JavaScript. Enforce access control on the server.
 
+## Screenshots
+
+Embed screenshots directly in this README near the step they demonstrate. No separate screenshots folder is needed. Redact passwords before embedding.
+
 ## Learn more
 
 - [Detailed learning notes on Notion](https://app.notion.com/p/440b89fa2de3812a8f82d8ad1c0976c4)
