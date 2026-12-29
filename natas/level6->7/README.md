@@ -4,9 +4,8 @@
 
 ## Initial observation
 
-The page presents an **Input secret** field, a **Submit** button, and a **View sourcecode** link.
+The page presents an **Input secret** field, a **Submit** button, and a **View sourcecode** link. 
 
-![Natas Level 6 initial page](./initial-page.webp)
 
 I have not recorded the solution or any level credentials here. This is the starting point for the investigation.
 
